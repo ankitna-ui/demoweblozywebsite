@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent: #38bdf8;
+  --color-accent-glow: rgba(56, 189, 248, 0.5);
+}
+
+:root {
+  --brand: #6366f1;
+  --brand-hover: #4f46e5;
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+[data-theme='dark'] {
+  --brand: #818cf8;
+  --brand-hover: #6366f1;
+  --bg: #020617;
+  --bg-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #1e293b;
+}
+
+[data-theme='midnight'] {
+  --brand: #4f46e5;
+  --brand-hover: #4338ca;
+  --bg: #1e293b;
+  --bg-alt: #111827;
+  --text: #e0e7ff;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+
+[data-theme='forest'] {
+  --brand: #16a34a;
+  --brand-hover: #15803d;
+  --bg: #064e3b;
+  --bg-alt: #022c22;
+  --text: #d1fae5;
+  --text-muted: #6ee7b7;
+  --border: #065f46;
+}
+
+[data-theme='sunset'] {
+  --brand: #ea580c;
+  --brand-hover: #c2410c;
+  --bg: #7c2d12;
+  --bg-alt: #4a1a0e;
+  --text: #ffedd5;
+  --text-muted: #fdba74;
+  --border: #9a3412;
+}
+
+@layer base {
+  body {
+    @apply antialiased text-text bg-bg transition-colors duration-300 selection:bg-brand/30;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-text;
+  }
+}
+
+.glass {
+  @apply bg-bg/40 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+}
+
+.glass-dark {
+  @apply bg-black/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-visible::-webkit-scrollbar {
+  width: 10px;
+}
+.scrollbar-visible::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-visible::-webkit-scrollbar-thumb {
+  background: rgba(99,102,241,0.3);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scrollbar-visible {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99,102,241,0.3) transparent;
+}
+
+.glow-brand {
+  @apply shadow-[0_0_20px_rgba(99,102,241,0.3)];
+}
+
+.text-glow {
+  text-shadow: 0 0 20px var(--brand);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
+}
+
+.grid-bg {
+  background-image: radial-gradient(circle at 2px 2px, var(--border) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+/* Ensure white-translucent utilities adapt to light theme so text remains visible */
+[data-theme='light'] {
+  --override-bg-alt: var(--bg-alt);
+  --override-border: var(--border);
+  --override-text: var(--text);
+}
+
+[data-theme='light'] .bg-white\/5,
+[data-theme='light'] .bg-white\/10,
+[data-theme='light'] .bg-white\/20 {
+  background-color: var(--override-bg-alt) !important;
+}
+
+[data-theme='light'] .border-white\/5,
+[data-theme='light'] .border-white\/10,
+[data-theme='light'] .border-white\/20,
+[data-theme='light'] .border-white\/30 {
+  border-color: var(--override-border) !important;
+}
+
+[data-theme='light'] .text-white,
+[data-theme='light'] .text-white\/60,
+[data-theme='light'] .text-white\/40,
+[data-theme='light'] .text-white\/70 {
+  color: var(--override-text) !important;
+}
